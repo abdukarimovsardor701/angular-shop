@@ -1,0 +1,63 @@
+<div class="mx-auto max-w-[1200px] px-6">
+  <div class="flex mb-[20px]">
+    <button routerLink="/" class="cursor-pointer text-[#64758B] hover:text-[#6A09C5]">
+      ← Back to products
+    </button>
+  </div>
+  <div class="grid grid-cols-2 gap-[2.5rem]">
+    <div class="w-[560px] h-[560px] bg-[#F1F5F9] flex justify-center rounded-2xl">
+      <img
+        [src]="product.thumbnail"
+        [alt]="product.title"
+        class="w-[476] h-[476px] object-cover mt-[20px]"
+      />
+    </div>
+    <div>
+      <div class="flex flex-col gap-[0.75rem]">
+        <span class="text-[0.8rem] uppercase tracking-[0.04rem] text-[#64748b]"
+          >{{ product.category }}
+        </span>
+        <h1 class="text-[28px] font-bold">{{ product.title }}</h1>
+        <div class="flex gap-3 items-center">
+          <span class="text-[#f59e0b]">★★★★★</span>
+          <span class="text-[#64758B] text-[0.85rem]">{{ product.rating }}</span>
+        </div>
+        <div class="flex items-center gap-[8px]">
+          <strong class="text-[2rem]">${{ product.price }}</strong>
+          <span class="text-[#64748b]">$8.17 </span>
+          <button
+            class="bg-[#d1fae5] text-[#059669] font-semibold text-[0.85rem] px-[0.5rem] py-[0.2rem] rounded-full"
+          >
+            Save 14%
+          </button>
+        </div>
+        <p class="text-[#475569] m-[0] leading-[1.6]">
+          {{ product.description }}
+        </p>
+        <p class="m-[0] font-bold text-[#059669]">In stock {{ product.stock }}</p>
+        <div class="flex gap-[0.75rem] items-center">
+          <div
+            class="flex items-center justify-between border border-[#e2e8f0] rounded-[10px] w-[124px] px-4 py-1 cursor-pointer"
+          >
+            <button class="border-0 bg-[#FFFFFF]">-</button>
+            <button>1</button>
+            <button class="border-0 bg-[#FFFFFF]">+</button>
+          </div>
+          <button
+            class="bg-[#4f46e5] text-[1rem] p-[0.6rem] rounded-[10px] cursor-pointer font-bold justify-center items-center text-[#fff]"
+          >
+            Add to cart
+          </button>
+        </div>
+
+        <div
+          class="p-[1rem] mt-[0.5rem] bg-[#f1f5f9] rounded-[10px] grid gap-[0.4rem] text-[0.9rem]"
+        >
+          <div>🚚 {{ product.shippingInformation }}</div>
+          <div>🛡️ {{ product.warrantyInformation }}</div>
+          <div>↩️ {{ product.returnPolicy }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
