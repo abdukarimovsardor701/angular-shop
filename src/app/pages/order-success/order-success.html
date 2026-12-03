@@ -1,0 +1,58 @@
+<main class="min-h-[calc(100vh-130px)] bg-[#F8FAFC] flex flex-col">
+  <section class="flex-1 flex flex-col items-center px-4 pt-[68px] pb-[60px]">
+    <div
+      class="w-[76px] h-[76px] rounded-full bg-[#D1FAE5] flex items-center justify-center mb-[20px]"
+    >
+      <span class="text-[#059669] text-[42px] font-bold">✓</span>
+    </div>
+
+    <h1 class="text-[32px] font-bold text-[#111827] text-center mb-[14px]">
+      Thank you for your order!
+    </h1>
+
+    <p class="text-[16px] text-[#64748B] text-center mb-[14px]">
+      Your order has been placed successfully.
+    </p>
+
+    <p class="text-[16px] text-[#1E293B] text-center max-w-[550px] mb-[26px]">
+      Thank you for shopping with us!
+    </p>
+
+    <div class="w-full max-w-[598px] rounded-[18px] border border-[#E2E8F0] bg-white p-[22px]">
+      @for (product of cart.products(); track product.id) {
+        <div class="flex justify-between items-center gap-4 mb-[14px]">
+          <p class="text-[16px] text-[#1E293B]">{{ product.title }} × {{ product.quantity }}</p>
+
+          <p class="text-[16px] text-[#1E293B] shrink-0">
+            ${{ (product.price * product.quantity).toFixed(2) }}
+          </p>
+        </div>
+      }
+
+      <div class="flex justify-between items-center mb-[14px]">
+        <p class="text-[16px] text-[#1E293B]">Subtotal</p>
+        <p class="text-[16px] text-[#1E293B]">${{ cart.subtotal().toFixed(2) }}</p>
+      </div>
+
+      <div class="flex justify-between items-center mb-[14px]">
+        <p class="text-[16px] text-[#1E293B]">Shipping</p>
+        <p class="text-[16px] text-[#1E293B]">${{ shipping.toFixed(2) }}</p>
+      </div>
+
+      <div class="border-t border-[#E2E8F0] pt-[14px] flex justify-between items-center">
+        <p class="text-[17px] font-bold text-[#111827]">Total paid</p>
+
+        <p class="text-[17px] font-bold text-[#111827]">
+          ${{ (cart.subtotal() + shipping).toFixed(2) }}
+        </p>
+      </div>
+    </div>
+
+    <a
+      routerLink="/"
+      class="mt-[26px] rounded-[11px] bg-[#5145E5] px-[27px] py-[14px] text-white font-semibold text-[16px] hover:bg-[#4338CA] transition-all"
+    >
+      Continue shopping
+    </a>
+  </section>
+</main>

@@ -5,25 +5,43 @@
     </button>
   </div>
   <div class="grid grid-cols-2 gap-[2.5rem]">
-    <div class="w-[560px] h-[560px] bg-[#F1F5F9] flex justify-center rounded-2xl">
-      <img
-        [src]="product.thumbnail"
-        [alt]="product.title"
-        class="w-[476] h-[476px] object-cover mt-[20px]"
-      />
+    <div class="flex flex-col gap-[0.75rem]">
+      <div class="w-[560px] h-[560px] bg-[#F1F5F9] flex justify-center rounded-2xl">
+        <img
+          [src]="selectedImage() || product().thumbnail"
+          [alt]="product().title"
+          class="w-[476] h-[476px] object-cover mt-[20px]"
+        />
+      </div>
+      <div class="grid w-[216px] grid-cols-3 gap-[20px]">
+        @for (image of product().images; track image) {
+          <button
+            (click)="selectImage(image)"
+            [ngClass]="
+              selectedImage() === image
+                ? 'border-2 border-[#4f46e5]'
+                : 'border-2 border-transparent'
+            "
+            class="h-[72px] w-[72px] p-[4px] bg-[#f1f5f9] border-2 border-solid rounded-[10px] cursor-pointer"
+          >
+            <img [src]="image" [alt]="product().title" class="w-full h-full object-contain" />
+          </button>
+        }
+      </div>
     </div>
+
     <div>
       <div class="flex flex-col gap-[0.75rem]">
         <span class="text-[0.8rem] uppercase tracking-[0.04rem] text-[#64748b]"
-          >{{ product.category }}
+          >{{ product().category }}
         </span>
-        <h1 class="text-[28px] font-bold">{{ product.title }}</h1>
+        <h1 class="text-[28px] font-bold">{{ product().title }}</h1>
         <div class="flex gap-3 items-center">
           <span class="text-[#f59e0b]">★★★★★</span>
-          <span class="text-[#64758B] text-[0.85rem]">{{ product.rating }}</span>
+          <span class="text-[#64758B] text-[0.85rem]">{{ product().rating }}</span>
         </div>
         <div class="flex items-center gap-[8px]">
-          <strong class="text-[2rem]">${{ product.price }}</strong>
+          <strong class="text-[2rem]">${{ product().price }}</strong>
           <span class="text-[#64748b]">$8.17 </span>
           <button
             class="bg-[#d1fae5] text-[#059669] font-semibold text-[0.85rem] px-[0.5rem] py-[0.2rem] rounded-full"
@@ -32,18 +50,19 @@
           </button>
         </div>
         <p class="text-[#475569] m-[0] leading-[1.6]">
-          {{ product.description }}
+          {{ product().description }}
         </p>
-        <p class="m-[0] font-bold text-[#059669]">In stock {{ product.stock }}</p>
+        <p class="m-[0] font-bold text-[#059669]">In stock {{ product().stock }}</p>
         <div class="flex gap-[0.75rem] items-center">
           <div
             class="flex items-center justify-between border border-[#e2e8f0] rounded-[10px] w-[124px] px-4 py-1 cursor-pointer"
           >
-            <button class="border-0 bg-[#FFFFFF]">-</button>
-            <button>1</button>
-            <button class="border-0 bg-[#FFFFFF]">+</button>
+            <button (click)="toMinus()" class="border-0 bg-[#FFFFFF]">-</button>
+            <button>{{ saveQuantity() }}</button>
+            <button (click)="toOne()" class="border-0 bg-[#FFFFFF]">+</button>
           </div>
           <button
+            (click)="cart.addToCart(product(), saveQuantity())"
             class="bg-[#4f46e5] text-[1rem] p-[0.6rem] rounded-[10px] cursor-pointer font-bold justify-center items-center text-[#fff]"
           >
             Add to cart
@@ -53,11 +72,37 @@
         <div
           class="p-[1rem] mt-[0.5rem] bg-[#f1f5f9] rounded-[10px] grid gap-[0.4rem] text-[0.9rem]"
         >
-          <div>🚚 {{ product.shippingInformation }}</div>
-          <div>🛡️ {{ product.warrantyInformation }}</div>
-          <div>↩️ {{ product.returnPolicy }}</div>
+          <div>🚚 {{ product().shippingInformation }}</div>
+          <div>🛡️ {{ product().warrantyInformation }}</div>
+          <div>↩️ {{ product().returnPolicy }}</div>
         </div>
       </div>
     </div>
+  </div>
+  <div class="flex flex-col gap-[10px] mt-[40px]">
+    <div>
+      <h2 class="text-[1.35rem]">Reviews (3)</h2>
+    </div>
+    @for (review of product().reviews; track $index) {
+      <div class="flex flex-col gap-[6px]">
+        <div class="flex gap-[10px] items-center">
+          <strong class="text-[#0f172a] font-extrabold">
+            {{ review.reviewerName }}
+          </strong>
+
+          <span class="text-[#f59e0b]">
+            {{ '★'.repeat(review.rating) }}
+          </span>
+
+          <span class="text-[#64748b]">
+            {{ review.date | date: 'MMM d, y' }}
+          </span>
+        </div>
+
+        <p class="text-[#0f172a]">{{ review.comment }}</p>
+      </div>
+
+      <div class="w-full h-[1px] bg-[#afb2b9]"></div>
+    }
   </div>
 </div>

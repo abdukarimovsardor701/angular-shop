@@ -14,6 +14,7 @@
       <input
         type="search"
         placeholder="Search products..."
+        (input)="searchText.set($any($event.target).value)"
         class="flex-1 h-[46px] px-[14px] border border-[#E2E8F0] rounded-[12px] bg-white text-[16px] outline-none focus:border-[#8f33e5] focus:ring-2 focus:ring-[#6a09c5]/20"
       />
 
@@ -31,10 +32,10 @@
     </div>
 
     <!-- Products count -->
-    <p class="mt-[14px] text-[14px] text-[#64748B] mb-[12px]">194 products</p>
+    <p class="mt-[14px] text-[14px] text-[#64748B] mb-[12px]">12 products</p>
 
     <div class="grid grid-cols-4 gap-[20px]">
-      @for (product of products; track product.id) {
+      @for (product of filteredProducts(); track product.id) {
         <div
           (click)="goToProduct(product.id)"
           class="w-[275px] overflow-hidden rounded-[18px] border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] click"
@@ -70,6 +71,7 @@
                 <strong class="text-[18px] font-bold text-[#111827]">${{ product.price }} </strong>
               </div>
               <button
+                (click)="$event.stopPropagation(); cart.addToCart(product, 1)"
                 class="rounded-[12px] bg-[#5141D9] px-[18px] py-[7px] text-[14px] font-semibold text-white transition-colors hover:bg-[#4032BD]"
               >
                 Add
